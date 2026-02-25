@@ -19,7 +19,7 @@ class DAQ_MFLI(QObject):
     live_data_ready = pyqtSignal(tuple)  # Signal to send live data to the GUI
     finished = pyqtSignal()
 
-    def __init__(self, device_id="dev30496", channel=0, device_ip = "192.168.148.98"):
+    def __init__(self, device_id="dev30496", channel=0, device_ip = "169.254.114.38"):
         super().__init__()
         self.device_id = device_id
         self.channel = channel

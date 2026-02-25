@@ -5,7 +5,7 @@ import time
 class RF_keysight_generators(QObject):
 
 
-    def __init__(self, RF1_gpib = 'TCPIP0::169.254.5.21::INSTR', RF2_gpib = 'TCPIP0::169.254.44.127::INSTR'):
+    def __init__(self, RF1_gpib = 'TCPIP0::169.254.5.21::INSTR', RF2_gpib = 'TCPIP0::169.254.1.62::INSTR'):
         super().__init__()
         self.RF1_device = self.connect_device(RF1_gpib)
         self.RF2_device = self.connect_device(RF2_gpib)
@@ -26,7 +26,7 @@ class RF_keysight_generators(QObject):
             return
 
     def clock_sync(self):
-        self.RF1_device.write(':ROSC:SOUR INT')
+        self.RF1_device.write(':ROSC:SOUR EXT')
         time.sleep(self.wait_time)
         self.RF2_device.write(':ROSC:SOUR EXT')
         time.sleep(self.wait_time)

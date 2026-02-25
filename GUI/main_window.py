@@ -101,8 +101,6 @@ class MainWindow(PulseTableLogic, VarTableLogic, PulseGeneratorLogic):
         self.init_first_col()
         self.init_first_row()
 
-        self.pushButton_stop_acquisition.setEnabled(False)
-
         self.pushButton_add_col_left.clicked.connect(self.add_column_left)
         self.pushButton_add_col_right.clicked.connect(self.add_column_right)
         self.pushButton_del_col.clicked.connect(self.remove_column)
@@ -118,9 +116,8 @@ class MainWindow(PulseTableLogic, VarTableLogic, PulseGeneratorLogic):
         self.pushButton_pulse_sequence.clicked.connect(self.sequence_preview_button)
         self.pushButton_swap_rows.clicked.connect(self.swap_selected_rows)
         self.pushButton_compute_sequence.clicked.connect(self.sequence_compute_button)
-        self.pushButton_start_acquisition.clicked.connect(self.start_acquisition)
-        self.pushButton_stop_acquisition.clicked.connect(self.stop_acquisition)
-        self.pushButton_stop_acquisition.clicked.connect(self.reset_PS)
+        self.pushButton_PS_reset.clicked.connect(self.reset_PS)
+        self.pushButton_PS_run_continuous.clicked.connect(self.run_PS_continuous)
         self.pushButton_sort_py_vars.clicked.connect(self.sort_python_var)
 
 
@@ -184,6 +181,7 @@ class MainWindow(PulseTableLogic, VarTableLogic, PulseGeneratorLogic):
         self.daq = None
 
         self.init_RF_generators()
+        self.init_PS()
 
 
 
